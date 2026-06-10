@@ -1,0 +1,11 @@
+{
+  "name": "tariq-tools",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Capture tooling: screenshots, demo video, README GIF (not shipped with the app)",
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "playwright": "^1.49.0"
+  }
+}

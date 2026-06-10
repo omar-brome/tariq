@@ -1,0 +1,19 @@
+# Node
+node_modules/
+frontend/dist/
+
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+
+# Local databases
+backend/tariq.db
+*.db
+
+# Capture intermediates (final .gif / .mp4 / .png are committed)
+docs/media/*.webm
+
+# OS / editor
+.DS_Store
+Thumbs.db

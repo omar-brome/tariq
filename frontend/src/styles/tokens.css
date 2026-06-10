@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --cedar-green: #1a4731;
+  --saffron: #f0a500;
+  --limestone: #f5f0e8;
+  --coastal-blue: #2563a8;
+  --charcoal: #1c1c1e;
+  --mist: #e8edf2;
+}
+
+@theme {
+  --color-cedar: #1a4731;
+  --color-cedar-light: #2a6b4a;
+  --color-cedar-dark: #11301f;
+  --color-saffron: #f0a500;
+  --color-saffron-light: #ffc233;
+  --color-limestone: #f5f0e8;
+  --color-coastal: #2563a8;
+  --color-charcoal: #1c1c1e;
+  --color-mist: #e8edf2;
+
+  --font-display: "Syne", "Cairo", sans-serif;
+  --font-body: "Inter", "Cairo", sans-serif;
+  --font-arabic: "Cairo", "Inter", sans-serif;
+
+  --shadow-card: 0 2px 12px rgba(28, 28, 30, 0.07);
+  --shadow-card-hover: 0 8px 28px rgba(26, 71, 49, 0.16);
+  --radius-card: 1rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--limestone);
+  color: var(--charcoal);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Arabic mode: switch the whole type system to Cairo */
+[dir="rtl"] body,
+[dir="rtl"] {
+  font-family: var(--font-arabic);
+}
+[dir="rtl"] .font-display {
+  font-family: "Cairo", sans-serif;
+  letter-spacing: 0;
+}
+
+::selection {
+  background: var(--saffron);
+  color: var(--charcoal);
+}
+
+/* Thin, brand-colored scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c9c2b4 transparent;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
