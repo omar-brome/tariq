@@ -135,14 +135,7 @@ export default function Messages() {
               </header>
 
               {/* WhatsApp-style backdrop */}
-              <div
-                className="flex-1 overflow-y-auto p-4 space-y-2"
-                style={{
-                  background:
-                    "linear-gradient(rgba(245,240,232,0.93), rgba(245,240,232,0.93)), radial-gradient(circle at 20% 30%, #1A4731 1.5px, transparent 1.5px), radial-gradient(circle at 70% 60%, #F0A500 1.5px, transparent 1.5px)",
-                  backgroundSize: "auto, 46px 46px, 38px 38px",
-                }}
-              >
+              <div className="chat-backdrop flex-1 overflow-y-auto p-4 space-y-2">
                 {messages.map((m) => (
                   <ChatBubble key={m.id} message={m} mine={m.sender_id === user.id} />
                 ))}

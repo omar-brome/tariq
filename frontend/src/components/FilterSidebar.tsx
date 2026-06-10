@@ -44,7 +44,7 @@ function Toggle({
         }`}
       >
         <span
-          className={`block w-5 h-5 rounded-full bg-white shadow transition-transform ${
+          className={`block w-5 h-5 rounded-full bg-[#fdfcfa] shadow transition-transform ${
             checked ? "translate-x-4 rtl:-translate-x-4" : ""
           }`}
         />

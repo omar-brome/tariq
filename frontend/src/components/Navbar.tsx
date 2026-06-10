@@ -3,12 +3,14 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useI18n } from "../i18n/I18nContext";
 import { useAuth } from "../hooks/useAuth";
+import { useTheme } from "../hooks/useTheme";
 
 export default function Navbar({ transparent = false }: { transparent?: boolean }) {
   const { t, lang, setLang } = useI18n();
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, toggleTheme] = useTheme();
 
   const linkCls = ({ isActive }: { isActive: boolean }) =>
     `px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
@@ -30,7 +32,7 @@ export default function Navbar({ transparent = false }: { transparent?: boolean 
       <div className="max-w-6xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-2 shrink-0">
           <svg viewBox="0 0 100 100" className="w-9 h-9" aria-hidden>
-            <circle cx="50" cy="50" r="48" fill={transparent ? "#F0A500" : "#1A4731"} />
+            <circle cx="50" cy="50" r="48" fill={transparent ? "#F0A500" : "var(--color-cedar)"} />
             <path
               d="M20 70 Q 40 30 50 50 T 80 30"
               stroke={transparent ? "#1A4731" : "#F0A500"}
@@ -76,6 +78,20 @@ export default function Navbar({ transparent = false }: { transparent?: boolean 
         </nav>
 
         <div className="flex items-center gap-2">
+          {/* Light / dark toggle */}
+          <button
+            onClick={toggleTheme}
+            className={`w-9 h-9 rounded-full border flex items-center justify-center text-base transition-colors ${
+              transparent
+                ? "border-limestone/30 text-limestone hover:border-saffron"
+                : "border-charcoal/20 text-charcoal hover:border-cedar"
+            }`}
+            aria-label="Toggle theme"
+            title={theme === "dark" ? "Light mode" : "Dark mode"}
+          >
+            {theme === "dark" ? "☀️" : "🌙"}
+          </button>
+
           {/* EN | ع language toggle */}
           <button
             onClick={() => setLang(lang === "en" ? "ar" : "en")}

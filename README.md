@@ -6,9 +6,12 @@ A full-stack carpooling app for Lebanese commuters, with **Saida ↔ Beirut** as
 
 🎬 **[Watch the full demo video](docs/media/demo.mp4)** — landing → Arabic RTL → phone-OTP login → search → booking → dashboard → chat → admin.
 
+📱 **[Watch the mobile + dark mode demo](docs/media/demo-mobile.mp4)** — light→dark toggle, mobile map, bottom-sheet booking, chat.
+
 - **Frontend**: React + TypeScript + Tailwind CSS v4 + Framer Motion (all animations), Vite
 - **Backend**: FastAPI + SQLAlchemy 2.0 (SQLite by default, PostgreSQL via `DATABASE_URL`)
 - **Bilingual**: English / Lebanese Arabic with full RTL layout switching
+- **Dark mode**: token-level theming with a navbar toggle, persisted + `prefers-color-scheme` aware
 
 ## Screenshots
 
@@ -18,11 +21,14 @@ A full-stack carpooling app for Lebanese commuters, with **Saida ↔ Beirut** as
 | ![Ride detail](docs/media/04-ride-detail.png) Ride detail — seat picker, waypoint timeline | ![Arabic RTL](docs/media/05-arabic-rtl.png) Arabic — Lebanese dialect, full RTL |
 | ![Booking](docs/media/07-booking-modal.png) Booking — 4-step flow, cash/OMT/Whish | ![Dashboard](docs/media/06-dashboard.png) Dashboard — rides, posts, earnings, reviews |
 | ![Messages](docs/media/08-messages.png) Chat — WhatsApp-style, read receipts | ![Admin](docs/media/10-admin.png) Admin — route heatmap, moderation |
+| ![Dark search](docs/media/15-dark-search.png) Dark mode — search | ![Landing full](docs/media/02-landing-full.png) Landing — full page |
 
 <p align="center">
-  <img src="docs/media/11-mobile-landing.png" alt="Mobile landing" width="280" />
-  &nbsp;&nbsp;
-  <img src="docs/media/12-mobile-search.png" alt="Mobile search" width="280" />
+  <img src="docs/media/11-mobile-landing.png" alt="Mobile landing" width="220" />
+  &nbsp;
+  <img src="docs/media/13-dark-mobile-landing.png" alt="Mobile landing, dark mode" width="220" />
+  &nbsp;
+  <img src="docs/media/14-dark-mobile-search.png" alt="Mobile search, dark mode" width="220" />
 </p>
 
 ## Quick start (dev, zero setup)

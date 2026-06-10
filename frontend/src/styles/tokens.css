@@ -29,6 +29,38 @@
   --radius-card: 1rem;
 }
 
+/* ------------------------------------------------------------------ dark mode
+   The whole app reads colors through theme tokens, so dark mode is a
+   re-mapping of those tokens under .dark (toggled on <html>).          */
+.dark {
+  color-scheme: dark;
+  --color-limestone: #15171b; /* page background */
+  --color-white: #1e2127; /* cards */
+  --color-mist: #2a2e35; /* inputs, chips */
+  --color-charcoal: #e9e6de; /* body text */
+  --color-cedar: #5fb287; /* brand green, lightened for text contrast */
+  --color-cedar-light: #79c79d;
+  --color-coastal: #7db3e8;
+  --limestone: #15171b;
+  --charcoal: #e9e6de;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover: 0 8px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* Solid cedar surfaces (hero, footer, buttons, chat bubbles) keep the deep
+   brand green, and anything inside them keeps light limestone text. */
+.dark :is(.bg-cedar, .bg-cedar-dark, .bg-cedar\/95) {
+  --color-cedar: #1a4731;
+  --color-cedar-dark: #11301f;
+  --color-cedar-light: #2a6b4a;
+  --color-limestone: #f5f0e8;
+}
+
+/* Saffron CTAs keep dark text for contrast on yellow. */
+.dark :is(.bg-saffron, .bg-saffron-light) {
+  --color-charcoal: #1c1c1e;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -64,6 +96,28 @@ body {
 input[type="date"]::-webkit-calendar-picker-indicator,
 input[type="time"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
+}
+
+/* WhatsApp-style chat wallpaper, themed */
+.chat-backdrop {
+  background:
+    linear-gradient(rgba(245, 240, 232, 0.93), rgba(245, 240, 232, 0.93)),
+    radial-gradient(circle at 20% 30%, #1a4731 1.5px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, #f0a500 1.5px, transparent 1.5px);
+  background-size:
+    auto,
+    46px 46px,
+    38px 38px;
+}
+.dark .chat-backdrop {
+  background:
+    linear-gradient(rgba(18, 20, 23, 0.93), rgba(18, 20, 23, 0.93)),
+    radial-gradient(circle at 20% 30%, #5fb287 1.5px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, #f0a500 1.5px, transparent 1.5px);
+  background-size:
+    auto,
+    46px 46px,
+    38px 38px;
 }
 
 .no-scrollbar::-webkit-scrollbar {
